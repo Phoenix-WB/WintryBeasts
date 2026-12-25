@@ -19,6 +19,15 @@ sourceSets.main.resources {
 }
 
 repositories {
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'GeckoLib'
+				url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+			}
+		}
+		filter { includeGroupAndSubgroups('com.geckolib') }
+	}
 }
 
 base {
@@ -30,6 +39,8 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 neoForge {
     version = project.neo_version
 
+	accessTransformers.from 'src/main/resources/META-INF/accesstransformer.cfg'
+	
     runs {
         client {
             client()
@@ -71,6 +82,8 @@ configurations {
 }
 
 dependencies {
+	implementation "com.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+	interfaceInjectionData "com.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
