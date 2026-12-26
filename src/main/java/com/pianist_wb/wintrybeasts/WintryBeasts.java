@@ -4,6 +4,8 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 import com.pianist_wb.wintrybeasts.registry.EntityTypeRegistry;
+import com.pianist_wb.wintrybeasts.registry.ItemRegistry;
+import com.pianist_wb.wintrybeasts.registry.ParticleTypeRegistry;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -15,6 +17,8 @@ public class WintryBeasts {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public WintryBeasts(IEventBus modEventBus, ModContainer modContainer) {
+    	ItemRegistry.ITEMS.register(modEventBus);
     	EntityTypeRegistry.ENTITY_TYPES.register(modEventBus);
+    	ParticleTypeRegistry.PARTICLE_TYPES.register(modEventBus);
     }
 }
