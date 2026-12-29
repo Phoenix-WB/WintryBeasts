@@ -1,14 +1,30 @@
 {
-  "type": "minecraft:block",
-  "pools": [
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "wintrybeasts:candycane_block"
-        }
-      ]
-    }
-  ]
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:alternatives",
+					"children": [
+						{
+							"type": "minecraft:item",
+							"condition": "minecraft:tool/can_silk_touch",
+							"name": "wintrybeasts:candycane_block"
+						},
+						{
+							"type": "minecraft:item",
+							"name": "wintrybeasts:candycane",
+							"modifier": [
+								{
+									"type": "minecraft:set_count",
+									"count": 4
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
 }

@@ -1,18 +1,47 @@
 {
-  "type": "minecraft:entity",
-  "pools": [
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "wintrybeasts:jelly",
-          "condition": {
-            "type": "minecraft:random_chance",
-            "chance": 0.2
-          }
-        }
-      ]
-    }
-  ]
+	"type": "minecraft:entity",
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "wintrybeasts:jelly",
+					"condition": {
+						"type": "minecraft:random_chance",
+						"chance": 0.2
+					}
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "wintrybeasts:jelly",
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": 0
+						},
+						{
+							"type": "minecraft:enchanted_count_increase",
+							"count": {
+								"type": "minecraft:uniform",
+								"max": 1,
+								"min": 0
+							},
+							"limit": 2,
+							"enchantment": "minecraft:looting"
+						}
+					],
+					"condition": {
+						"type": "minecraft:random_chance",
+						"chance": 0.5
+					}
+				}
+			]
+		}
+	]
 }
