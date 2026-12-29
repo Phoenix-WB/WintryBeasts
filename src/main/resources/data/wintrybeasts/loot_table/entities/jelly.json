@@ -9,7 +9,7 @@
           "name": "wintrybeasts:jelly",
           "condition": {
             "type": "minecraft:random_chance",
-            "chance": 0.1
+            "chance": 0.2
           }
         }
       ]
