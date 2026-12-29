@@ -3,6 +3,7 @@ package com.pianist_wb.wintrybeasts;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import com.pianist_wb.wintrybeasts.registry.BlockRegistry;
 import com.pianist_wb.wintrybeasts.registry.EntityTypeRegistry;
 import com.pianist_wb.wintrybeasts.registry.ItemRegistry;
 import com.pianist_wb.wintrybeasts.registry.ParticleTypeRegistry;
@@ -18,6 +19,7 @@ public class WintryBeasts {
 
     public WintryBeasts(IEventBus modEventBus, ModContainer modContainer) {
     	ItemRegistry.ITEMS.register(modEventBus);
+    	BlockRegistry.BLOCKS.register(modEventBus);
     	EntityTypeRegistry.ENTITY_TYPES.register(modEventBus);
     	ParticleTypeRegistry.PARTICLE_TYPES.register(modEventBus);
     }

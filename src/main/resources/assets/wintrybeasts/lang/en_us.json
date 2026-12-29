@@ -1,0 +1,14 @@
+{
+	"item.wintrybeasts.candycane": "Candy Cane",
+	"item.wintrybeasts.jelly": "Jelly",
+	"item.wintrybeasts.gifter_spawn_egg": "Gifter Spawn Egg",
+	"item.wintrybeasts.candyman_spawn_egg": "Candyman Spawn Egg",
+	"item.wintrybeasts.jelly_spawn_egg": "Jelly Spawn Egg",
+	
+	"block.wintrybeasts.candycane_block": "Candy Cane Block",
+	
+	"entity.wintrybeasts.arcing_firework": "Arcing Firework",
+	"entity.wintrybeasts.gifter": "Gifter",
+	"entity.wintrybeasts.candyman": "Candyman",
+	"entity.wintrybeasts.jelly": "Jelly"
+}

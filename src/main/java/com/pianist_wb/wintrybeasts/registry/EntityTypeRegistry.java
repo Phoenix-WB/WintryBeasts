@@ -32,8 +32,8 @@ public class EntityTypeRegistry {
 
 	public static final DeferredHolder<EntityType<?>, EntityType<Candyman>> CANDYMAN = ENTITY_TYPES.register(
 			"candyman",
-			() -> EntityType.Builder.<Candyman>of(Candyman::new, MobCategory.MONSTER).sized(0.7F, 5.1F)
-					.eyeHeight(2.55F).notInPeaceful().clientTrackingRange(8).build(ResourceKey.create(
+			() -> EntityType.Builder.<Candyman>of(Candyman::new, MobCategory.MONSTER).sized(0.9F, 5.1F)
+					.eyeHeight(4.1F).notInPeaceful().clientTrackingRange(8).build(ResourceKey.create(
 							Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(WintryBeasts.MODID, "candyman"))));
 
 	public static final DeferredHolder<EntityType<?>, EntityType<Jelly>> JELLY = ENTITY_TYPES.register("jelly",

@@ -1,7 +1,7 @@
 {
 	"format_version": "1.8.0",
 	"animations": {
-		"idle": {
+		"animation.candyman.idle": {
 			"loop": true,
 			"bones": {
 				"candyman": {
@@ -83,7 +83,7 @@
 				}
 			}
 		},
-		"walk": {
+		"animation.candyman.walk": {
 			"loop": true,
 			"animation_length": 1,
 			"bones": {
@@ -165,7 +165,7 @@
 				}
 			}
 		},
-		"attack": {
+		"animation.candyman.attack": {
 			"animation_length": 0.5,
 			"bones": {
 				"r_arm": {
@@ -198,6 +198,16 @@
 						"0.3333": {
 							"vector": [0, 0, 0]
 						}
+					}
+				}
+			}
+		},
+		"animation.candyman.rotate_head": {
+			"loop": true,
+			"bones": {
+				"head": {
+					"rotation": {
+						"vector": ["query.head_x_rotation", "query.head_y_rotation", 0]
 					}
 				}
 			}
