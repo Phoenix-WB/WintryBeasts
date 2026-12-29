@@ -8,11 +8,13 @@ import com.geckolib.animation.RawAnimation;
 import com.geckolib.animation.object.LoopType;
 import com.geckolib.animation.object.PlayState;
 import com.geckolib.util.GeckoLibUtil;
+import com.pianist_wb.wintrybeasts.entity.projectile.ArcingFireworkEntity;
 
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.SynchedEntityData.Builder;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,6 +30,8 @@ import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public class Gifter extends Monster implements GeoEntity, RangedAttackMob {
@@ -38,8 +42,8 @@ public class Gifter extends Monster implements GeoEntity, RangedAttackMob {
 	private static final RawAnimation WALK_ANIM = RawAnimation.begin().thenLoop("animation.gifter.walk");
 	private static final RawAnimation START_SHOOTING_ANIM = RawAnimation.begin()
 			.thenPlayAndHold("animation.gifter.start_shooting");
-	private static final RawAnimation STOP_SHOOTING_ANIM = RawAnimation.begin()
-			.then("animation.gifter.stop_shooting", LoopType.PLAY_ONCE);
+	private static final RawAnimation STOP_SHOOTING_ANIM = RawAnimation.begin().then("animation.gifter.stop_shooting",
+			LoopType.PLAY_ONCE);
 
 	private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
@@ -48,8 +52,32 @@ public class Gifter extends Monster implements GeoEntity, RangedAttackMob {
 	}
 
 	@Override
-	public void performRangedAttack(LivingEntity target, float power) {
+	public void performRangedAttack(LivingEntity target, float power) {	
+		ArcingFireworkEntity arcingFirework = Projectile.spawnProjectile(
+				new ArcingFireworkEntity(this.level(), this.getX(), this.getEyeY(), this.getZ()),
+				(ServerLevel) this.level(), ItemStack.EMPTY);
+		
+		float targetDistance = power * getAttackRadius();
+		float launchVelocity = estimateLaunchVelocity(arcingFirework, targetDistance);
 
+		arcingFirework.setOwner(this);
+		arcingFirework.shootFromRotation(this, -arcingFirework.getLaunchAngle(), this.getYHeadRot(), 0, launchVelocity, 0);
+	}
+	
+	// Estimating how much initial velocity is required from a launch angle and constant gravity
+	// Derived this in my notebook from:
+	// x_y = v_y*t + 1/2 * a*t^2 where x_y = 0 (projectile landing)
+	// v_x = v*cos(theta)
+	// v_y = v*sin(theta)
+	// and x_x = v_x*t where x_x describes how long it takes a parabolic projectile to land on the ground after launching
+	private float estimateLaunchVelocity(ArcingFireworkEntity firework, float targetDistance) {
+		float num = (float) firework.getDownwardAcceleration() * targetDistance;
+		float den = 2*Mth.sin(firework.getLaunchAngle() * Mth.DEG_TO_RAD)*Mth.cos(firework.getLaunchAngle() * Mth.DEG_TO_RAD);
+		return Mth.sqrt(num / den);
+	}
+	
+	public float getAttackRadius() {
+		return 20f;
 	}
 
 	public void startShooting() {
@@ -68,7 +96,7 @@ public class Gifter extends Monster implements GeoEntity, RangedAttackMob {
 
 	@Override
 	protected void registerGoals() {
-		this.goalSelector.addGoal(1, new GifterRangedAttackGoal(1.0D, 90, 10f));
+		this.goalSelector.addGoal(1, new GifterRangedAttackGoal(1.0D, 40, getAttackRadius()));
 		this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 1.0D));
 		this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0F));
 		this.goalSelector.addGoal(3, new RandomLookAroundGoal(this));

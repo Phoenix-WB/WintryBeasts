@@ -52,11 +52,19 @@ public class ArcingFireworkEntity extends FireworkRocketEntity {
 	@Override
 	public void tick() {
 		super.tick();
-		this.setDeltaMovement(this.getDeltaMovement().add(0D, -0.02D, 0D));
+		this.setDeltaMovement(this.getDeltaMovement().add(0D, -getDownwardAcceleration(), 0D));
 	}
 
 	@Override
 	public boolean isShotAtAngle() {
 		return true;
+	}
+	
+	public float getDownwardAcceleration() {
+		return 0.02f;
+	}
+	
+	public float getLaunchAngle() {
+		return 45f;
 	}
 }
