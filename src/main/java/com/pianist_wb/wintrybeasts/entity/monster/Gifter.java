@@ -52,30 +52,35 @@ public class Gifter extends Monster implements GeoEntity, RangedAttackMob {
 	}
 
 	@Override
-	public void performRangedAttack(LivingEntity target, float power) {	
+	public void performRangedAttack(LivingEntity target, float power) {
 		ArcingFireworkEntity arcingFirework = Projectile.spawnProjectile(
 				new ArcingFireworkEntity(this.level(), this.getX(), this.getEyeY(), this.getZ()),
 				(ServerLevel) this.level(), ItemStack.EMPTY);
-		
+
 		float targetDistance = power * getAttackRadius();
 		float launchVelocity = estimateLaunchVelocity(arcingFirework, targetDistance);
 
 		arcingFirework.setOwner(this);
-		arcingFirework.shootFromRotation(this, -arcingFirework.getLaunchAngle(), this.getYHeadRot(), 0, launchVelocity, 0);
+		arcingFirework.shootFromRotation(this, -arcingFirework.getLaunchAngle(), this.getYHeadRot(), 0, launchVelocity,
+				35.0F);
+		arcingFirework.setYRot(this.getYHeadRot());
 	}
-	
-	// Estimating how much initial velocity is required from a launch angle and constant gravity
+
+	// Estimating how much initial velocity is required from a launch angle and
+	// constant gravity
 	// Derived this in my notebook from:
 	// x_y = v_y*t + 1/2 * a*t^2 where x_y = 0 (projectile landing)
 	// v_x = v*cos(theta)
 	// v_y = v*sin(theta)
-	// and x_x = v_x*t where x_x describes how long it takes a parabolic projectile to land on the ground after launching
+	// and x_x = v_x*t where x_x describes how long it takes a parabolic projectile
+	// to land on the ground after launching
 	private float estimateLaunchVelocity(ArcingFireworkEntity firework, float targetDistance) {
 		float num = (float) firework.getDownwardAcceleration() * targetDistance;
-		float den = 2*Mth.sin(firework.getLaunchAngle() * Mth.DEG_TO_RAD)*Mth.cos(firework.getLaunchAngle() * Mth.DEG_TO_RAD);
+		float den = 2 * Mth.sin(firework.getLaunchAngle() * Mth.DEG_TO_RAD)
+				* Mth.cos(firework.getLaunchAngle() * Mth.DEG_TO_RAD);
 		return Mth.sqrt(num / den);
 	}
-	
+
 	public float getAttackRadius() {
 		return 20f;
 	}
@@ -96,7 +101,7 @@ public class Gifter extends Monster implements GeoEntity, RangedAttackMob {
 
 	@Override
 	protected void registerGoals() {
-		this.goalSelector.addGoal(1, new GifterRangedAttackGoal(1.0D, 40, getAttackRadius()));
+		this.goalSelector.addGoal(1, new GifterRangedAttackGoal(1.0D, 80, getAttackRadius()));
 		this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 1.0D));
 		this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0F));
 		this.goalSelector.addGoal(3, new RandomLookAroundGoal(this));
@@ -149,8 +154,11 @@ public class Gifter extends Monster implements GeoEntity, RangedAttackMob {
 	}
 
 	class GifterRangedAttackGoal extends RangedAttackGoal {
+		private int attackInterval;
+
 		public GifterRangedAttackGoal(double speedModifier, int attackInterval, float attackRadius) {
 			super(Gifter.this, speedModifier, attackInterval, attackRadius);
+			this.attackInterval = attackInterval;
 		}
 
 		@Override
@@ -177,7 +185,7 @@ public class Gifter extends Monster implements GeoEntity, RangedAttackMob {
 			}
 
 			this.mob.getLookControl().setLookAt(this.target, 30.0F, 30.0F);
-			if (--this.attackTime == 0) {
+			if (isShootTime(--this.attackTime)) {
 				if (!hasLineOfSight) {
 					return;
 				}
@@ -185,10 +193,9 @@ public class Gifter extends Monster implements GeoEntity, RangedAttackMob {
 				float dist = (float) Math.sqrt(targetDistSqr) / this.attackRadius;
 				float power = Math.clamp(dist, 0.1F, 1.0F);
 				this.rangedAttackMob.performRangedAttack(this.target, power);
-				this.attackTime = Mth
-						.floor(dist * (this.attackIntervalMax.getAsInt() - this.attackIntervalMin.getAsInt())
-								+ this.attackIntervalMin.getAsInt());
-			} else if (this.attackTime < 0) {
+			}
+
+			if (this.attackTime <= 0) {
 				resetAttackTime(targetDistSqr);
 			}
 		}
@@ -200,9 +207,12 @@ public class Gifter extends Monster implements GeoEntity, RangedAttackMob {
 			Gifter.this.stopShooting();
 		}
 
+		private boolean isShootTime(int attackTime) {
+			return attackTime == 0 || attackTime == 5 || attackTime == 10;
+		}
+
 		private void resetAttackTime(double targetDistSqr) {
-			this.attackTime = Mth.floor(Mth.lerp(Math.sqrt(targetDistSqr) / this.attackRadius,
-					this.attackIntervalMin.getAsInt(), this.attackIntervalMax.getAsInt()));
+			this.attackTime = this.attackInterval;
 		}
 	}
 }

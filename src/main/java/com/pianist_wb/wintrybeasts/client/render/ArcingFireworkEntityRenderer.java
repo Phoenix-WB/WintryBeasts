@@ -7,13 +7,12 @@ import com.pianist_wb.wintrybeasts.entity.projectile.ArcingFireworkEntity;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.state.FireworkRocketRenderState;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 
-public class ArcingFireworkEntityRenderer extends EntityRenderer<ArcingFireworkEntity, FireworkRocketRenderState> {
+public class ArcingFireworkEntityRenderer extends EntityRenderer<ArcingFireworkEntity, ArcingFireworkRocketRenderState> {
     private final ItemModelResolver itemModelResolver;
 
     public ArcingFireworkEntityRenderer(EntityRendererProvider.Context context) {
@@ -21,27 +20,23 @@ public class ArcingFireworkEntityRenderer extends EntityRenderer<ArcingFireworkE
         this.itemModelResolver = context.getItemModelResolver();
     }
 
-    public void submit(FireworkRocketRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
+    public void submit(ArcingFireworkRocketRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         poseStack.pushPose();
-        poseStack.rotate(camera.orientation);
-        if (state.isShotAtAngle) {
-            poseStack.rotateDegrees(Axis.ZP, 180.0F);
-            poseStack.rotateDegrees(Axis.YP, 180.0F);
-            poseStack.rotateDegrees(Axis.XP, 90.0F);
-        }
+        poseStack.rotateDegrees(Axis.YP, state.yRot - 180);
+        poseStack.rotateDegrees(Axis.XP, -90.0F);
 
         state.item.submit(poseStack, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
         poseStack.popPose();
         super.submit(state, poseStack, submitNodeCollector, camera);
     }
 
-    public FireworkRocketRenderState createRenderState() {
-        return new FireworkRocketRenderState();
+    public ArcingFireworkRocketRenderState createRenderState() {
+        return new ArcingFireworkRocketRenderState();
     }
 
-    public void extractRenderState(ArcingFireworkEntity entity, FireworkRocketRenderState state, float partialTicks) {
+    public void extractRenderState(ArcingFireworkEntity entity, ArcingFireworkRocketRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
-        state.isShotAtAngle = entity.isShotAtAngle();
+        state.yRot = entity.getYRot(partialTicks);
         this.itemModelResolver.updateForNonLiving(state.item, entity.getItem(), ItemDisplayContext.GROUND, entity);
     }
 }
