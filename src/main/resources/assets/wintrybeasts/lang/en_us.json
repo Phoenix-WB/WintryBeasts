@@ -10,5 +10,7 @@
 	"entity.wintrybeasts.arcing_firework": "Arcing Firework",
 	"entity.wintrybeasts.gifter": "Gifter",
 	"entity.wintrybeasts.candyman": "Candyman",
-	"entity.wintrybeasts.jelly": "Jelly"
+	"entity.wintrybeasts.jelly": "Jelly",
+	
+	"tooltip.wintrybeasts.gift": "From %1$s"
 }

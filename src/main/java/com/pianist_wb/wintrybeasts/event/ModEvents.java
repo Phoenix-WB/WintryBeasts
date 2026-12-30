@@ -3,6 +3,7 @@ package com.pianist_wb.wintrybeasts.event;
 import com.pianist_wb.wintrybeasts.WintryBeasts;
 import com.pianist_wb.wintrybeasts.entity.monster.Candyman;
 import com.pianist_wb.wintrybeasts.entity.monster.Gifter;
+import com.pianist_wb.wintrybeasts.registry.DataComponentRegistry;
 import com.pianist_wb.wintrybeasts.registry.EntityTypeRegistry;
 
 import net.minecraft.world.entity.SpawnPlacementTypes;
@@ -10,6 +11,9 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.tooltip.TooltipAppender;
+import net.neoforged.neoforge.common.tooltip.TooltipLocation;
+import net.neoforged.neoforge.event.RegisterTooltipAppendersEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 
@@ -38,5 +42,11 @@ public class ModEvents {
 				(entityType, level, spawnReason, pos, random) -> {
 					return Monster.checkMobSpawnRules(entityType, level, spawnReason, pos, random);
 				}, RegisterSpawnPlacementsEvent.Operation.OR);
+	}
+	
+	@SubscribeEvent
+	public static void onRegisterTooltipAppenders(RegisterTooltipAppendersEvent event) {
+		event.registerAppender(TooltipLocation.HEAD,
+				TooltipAppender.createComponentAppender(DataComponentRegistry.GIFT_AUTHOR.get()));
 	}
 }

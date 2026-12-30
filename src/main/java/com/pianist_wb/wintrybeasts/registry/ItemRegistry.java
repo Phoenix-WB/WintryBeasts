@@ -1,6 +1,10 @@
 package com.pianist_wb.wintrybeasts.registry;
 
 import com.pianist_wb.wintrybeasts.WintryBeasts;
+import com.pianist_wb.wintrybeasts.datacomponent.GiftAuthor;
+import com.pianist_wb.wintrybeasts.datacomponent.GiftContent;
+import com.pianist_wb.wintrybeasts.item.GiftItem;
+import com.pianist_wb.wintrybeasts.item.GiftWrappingItem;
 import com.pianist_wb.wintrybeasts.item.WintryConsumables;
 import com.pianist_wb.wintrybeasts.item.WintryFoods;
 
@@ -20,6 +24,14 @@ public class ItemRegistry {
 
 	public static final DeferredItem<Item> JELLY = ITEMS.registerItem("jelly",
 			properties -> new Item(properties.food(Foods.APPLE, WintryConsumables.JELLY)));
+
+	public static final DeferredItem<GiftWrappingItem> GIFT_WRAPPING = ITEMS.registerItem("gift_wrapping",
+			GiftWrappingItem::new);
+
+	public static final DeferredItem<GiftItem> GIFT = ITEMS.registerItem("gift",
+			properties -> new GiftItem(
+					properties.stacksTo(1).component(DataComponentRegistry.GIFT_AUTHOR, GiftAuthor.NONE)
+							.component(DataComponentRegistry.GIFT_CONTENT, GiftContent.EMPTY)));
 
 	// Block Items
 	public static final DeferredItem<BlockItem> CANDYCANE_BLOCK = ITEMS

@@ -1,0 +1,11 @@
+{
+	"replace": false,
+	"values": [
+		{
+			"id": "wintrybeasts:gift"
+		},
+		{
+			"id": "wintrybeasts:gift_wrapping"
+		}
+	]
+}

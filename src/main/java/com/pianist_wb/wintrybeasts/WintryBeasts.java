@@ -1,6 +1,7 @@
 package com.pianist_wb.wintrybeasts;
 
 import com.pianist_wb.wintrybeasts.registry.BlockRegistry;
+import com.pianist_wb.wintrybeasts.registry.DataComponentRegistry;
 import com.pianist_wb.wintrybeasts.registry.EntityTypeRegistry;
 import com.pianist_wb.wintrybeasts.registry.ItemRegistry;
 import com.pianist_wb.wintrybeasts.registry.ParticleTypeRegistry;
@@ -17,6 +18,7 @@ public class WintryBeasts {
     	ItemRegistry.ITEMS.register(modEventBus);
     	BlockRegistry.BLOCKS.register(modEventBus);
     	EntityTypeRegistry.ENTITY_TYPES.register(modEventBus);
+    	DataComponentRegistry.DATA_COMPONENTS.register(modEventBus);
     	ParticleTypeRegistry.PARTICLE_TYPES.register(modEventBus);
     }
 }
