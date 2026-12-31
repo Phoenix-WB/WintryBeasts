@@ -26,19 +26,18 @@ public class EntityTypeRegistry {
 									Identifier.fromNamespaceAndPath(WintryBeasts.MODID, "arcing_firework"))));
 
 	public static final DeferredHolder<EntityType<?>, EntityType<Gifter>> GIFTER = ENTITY_TYPES.register("gifter",
-			() -> EntityType.Builder.<Gifter>of(Gifter::new, MobCategory.MONSTER).sized(1.1F, 1.1F)
-					.eyeHeight(0.8F).notInPeaceful().clientTrackingRange(8).build(ResourceKey.create(
-							Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(WintryBeasts.MODID, "gifter"))));
+			() -> EntityType.Builder.<Gifter>of(Gifter::new, MobCategory.MONSTER).sized(1.1F, 1.1F).eyeHeight(0.8F)
+					.notInPeaceful().clientTrackingRange(8).build(ResourceKey.create(Registries.ENTITY_TYPE,
+							Identifier.fromNamespaceAndPath(WintryBeasts.MODID, "gifter"))));
 
-	public static final DeferredHolder<EntityType<?>, EntityType<Candyman>> CANDYMAN = ENTITY_TYPES.register(
-			"candyman",
-			() -> EntityType.Builder.<Candyman>of(Candyman::new, MobCategory.MONSTER).sized(0.9F, 5.1F)
-					.eyeHeight(4.1F).notInPeaceful().clientTrackingRange(8).build(ResourceKey.create(
-							Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(WintryBeasts.MODID, "candyman"))));
+	public static final DeferredHolder<EntityType<?>, EntityType<Candyman>> CANDYMAN = ENTITY_TYPES.register("candyman",
+			() -> EntityType.Builder.<Candyman>of(Candyman::new, MobCategory.MONSTER)
+					.sized(Candyman.SCALE * 0.9F, Candyman.SCALE * 5.1F).eyeHeight(Candyman.SCALE * 4.1F)
+					.notInPeaceful().clientTrackingRange(8).build(ResourceKey.create(Registries.ENTITY_TYPE,
+							Identifier.fromNamespaceAndPath(WintryBeasts.MODID, "candyman"))));
 
 	public static final DeferredHolder<EntityType<?>, EntityType<Jelly>> JELLY = ENTITY_TYPES.register("jelly",
-			() -> EntityType.Builder.<Jelly>of(Jelly::new, MobCategory.MONSTER).sized(0.52F, 0.52F)
-					.eyeHeight(0.325F).spawnDimensionsScale(4.0F).notInPeaceful().clientTrackingRange(10)
-					.build(ResourceKey.create(Registries.ENTITY_TYPE,
-							Identifier.fromNamespaceAndPath(WintryBeasts.MODID, "jelly"))));
+			() -> EntityType.Builder.<Jelly>of(Jelly::new, MobCategory.MONSTER).sized(0.52F, 0.52F).eyeHeight(0.325F)
+					.spawnDimensionsScale(4.0F).notInPeaceful().clientTrackingRange(10).build(ResourceKey.create(
+							Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(WintryBeasts.MODID, "jelly"))));
 }

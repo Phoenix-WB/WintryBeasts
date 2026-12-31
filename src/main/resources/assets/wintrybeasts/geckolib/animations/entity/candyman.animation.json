@@ -211,6 +211,16 @@
 					}
 				}
 			}
+		},
+		"animation.candyman.scale": {
+			"loop": true,
+			"bones": {
+				"candyman": {
+					"scale": {
+						"vector": [0.6, 0.6, 0.6]
+					}
+				}
+			}
 		}
 	}
 }

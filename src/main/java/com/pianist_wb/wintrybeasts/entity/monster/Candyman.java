@@ -5,6 +5,7 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
+import com.geckolib.animation.object.LoopType;
 import com.geckolib.animation.object.PlayState;
 import com.geckolib.util.GeckoLibUtil;
 
@@ -29,11 +30,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 public class Candyman extends Monster implements GeoEntity {
+	public static final float SCALE = 0.6f;
+
 	private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("animation.candyman.idle");
 	private static final RawAnimation WALK_ANIM = RawAnimation.begin().thenLoop("animation.candyman.walk");
-	private static final RawAnimation ATTACK_ANIM = RawAnimation.begin().thenPlay("animation.candyman.attack");
+	private static final RawAnimation ATTACK_ANIM = RawAnimation.begin().then("animation.candyman.attack",
+			LoopType.PLAY_ONCE);
 	private static final RawAnimation ROTATE_HEAD_ANIM = RawAnimation.begin()
-			.thenPlay("animation.candyman.rotate_head");
+			.thenLoop("animation.candyman.rotate_head");
+	private static final RawAnimation SCALE_ADJUST_ANIM = RawAnimation.begin().thenLoop("animation.candyman.scale");
 
 	private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
@@ -46,7 +51,7 @@ public class Candyman extends Monster implements GeoEntity {
 		boolean wasHurt = super.doHurtTarget(level, target);
 
 		if (wasHurt && target instanceof LivingEntity living) {
-			living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0));
+			living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 0));
 		}
 
 		return wasHurt;
@@ -58,8 +63,8 @@ public class Candyman extends Monster implements GeoEntity {
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 40).add(Attributes.MOVEMENT_SPEED, 0.2D)
-				.add(Attributes.ATTACK_DAMAGE, 4.0D).add(Attributes.KNOCKBACK_RESISTANCE, 0.5D);
+		return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 30).add(Attributes.MOVEMENT_SPEED, 0.2D)
+				.add(Attributes.KNOCKBACK_RESISTANCE, 0.5D);
 	}
 
 	@Override
@@ -90,6 +95,10 @@ public class Candyman extends Monster implements GeoEntity {
 
 		controllers.add(new AnimationController<>("Head_Rotation", state -> {
 			return state.setAndContinue(ROTATE_HEAD_ANIM);
+		}));
+
+		controllers.add(new AnimationController<>("Scale_Adjustment", state -> {
+			return state.setAndContinue(SCALE_ADJUST_ANIM);
 		}));
 	}
 
