@@ -3,6 +3,7 @@ package com.pianist_wb.wintrybeasts.item;
 import com.pianist_wb.wintrybeasts.datacomponent.GiftContent;
 import com.pianist_wb.wintrybeasts.registry.DataComponentRegistry;
 
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Inventory;
@@ -24,6 +25,7 @@ public class GiftItem extends Item {
 		Inventory inventory =  player.getInventory();
 		int slot = inventory.findSlotMatchingItem(stack);
 		inventory.setItem(slot, storedItem); // Open gift
+		player.playSound(SoundEvents.VILLAGER_WORK_CARTOGRAPHER);
 						
 		return InteractionResult.SUCCESS;
 	}

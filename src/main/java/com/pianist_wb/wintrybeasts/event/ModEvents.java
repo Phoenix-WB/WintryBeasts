@@ -11,6 +11,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.tooltip.TooltipAppender;
 import net.neoforged.neoforge.common.tooltip.TooltipLocation;
 import net.neoforged.neoforge.event.RegisterTooltipAppendersEvent;
@@ -28,25 +29,30 @@ public class ModEvents {
 
 	@SubscribeEvent
 	public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
-		event.register(EntityTypeRegistry.GIFTER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.WORLD_SURFACE,
-				(entityType, level, spawnReason, pos, random) -> {
-					return Monster.checkMobSpawnRules(entityType, level, spawnReason, pos, random);
+		WintryBeasts.LOGGER.info("REGISTERING SPAWNS");
+
+		event.register(EntityTypeRegistry.GIFTER.get(), SpawnPlacementTypes.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (entityType, level, spawnReason, pos, random) -> {
+					return Monster.checkMonsterSpawnRules(entityType, level, spawnReason, pos, random)
+							&& !level.getBiome(pos).is(Tags.Biomes.NO_DEFAULT_MONSTERS);
 				}, RegisterSpawnPlacementsEvent.Operation.OR);
-		
-		event.register(EntityTypeRegistry.CANDYMAN.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.WORLD_SURFACE,
-				(entityType, level, spawnReason, pos, random) -> {
-					return Monster.checkMobSpawnRules(entityType, level, spawnReason, pos, random);
+
+		event.register(EntityTypeRegistry.CANDYMAN.get(), SpawnPlacementTypes.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (entityType, level, spawnReason, pos, random) -> {
+					return Monster.checkMonsterSpawnRules(entityType, level, spawnReason, pos, random)
+							&& !level.getBiome(pos).is(Tags.Biomes.NO_DEFAULT_MONSTERS);
 				}, RegisterSpawnPlacementsEvent.Operation.OR);
-		
-		event.register(EntityTypeRegistry.JELLY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.WORLD_SURFACE,
-				(entityType, level, spawnReason, pos, random) -> {
-					return Monster.checkMobSpawnRules(entityType, level, spawnReason, pos, random);
+
+		event.register(EntityTypeRegistry.JELLY.get(), SpawnPlacementTypes.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (entityType, level, spawnReason, pos, random) -> {
+					return Monster.checkMonsterSpawnRules(entityType, level, spawnReason, pos, random)
+							&& !level.getBiome(pos).is(Tags.Biomes.NO_DEFAULT_MONSTERS);
 				}, RegisterSpawnPlacementsEvent.Operation.OR);
 	}
-	
+
 	@SubscribeEvent
 	public static void onRegisterTooltipAppenders(RegisterTooltipAppendersEvent event) {
 		event.registerAppender(TooltipLocation.HEAD,
-				TooltipAppender.createComponentAppender(DataComponentRegistry.GIFT_AUTHOR.get()));
+				TooltipAppender.createComponentAppender(DataComponentRegistry.GIFT_INFO.get()));
 	}
 }
