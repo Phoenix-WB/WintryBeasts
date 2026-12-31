@@ -15,6 +15,8 @@ public class CommonEvents {
 		if (event.getTabKey().equals(CreativeModeTabs.FOOD_AND_DRINKS)) {
 			event.accept(ItemRegistry.CANDYCANE);
 			event.accept(ItemRegistry.JELLY);
+		} else if (event.getTabKey().equals(CreativeModeTabs.TOOLS_AND_UTILITIES)) {
+			event.accept(ItemRegistry.GIFT_WRAPPING);
 		} else if (event.getTabKey().equals(CreativeModeTabs.BUILDING_BLOCKS)) {
 			event.accept(ItemRegistry.CANDYCANE_BLOCK);
 		} else if (event.getTabKey().equals(CreativeModeTabs.SPAWN_EGGS)) {

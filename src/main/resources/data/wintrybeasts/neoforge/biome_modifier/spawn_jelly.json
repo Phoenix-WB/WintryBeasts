@@ -4,11 +4,11 @@
 	"spawners": [
 		{
 			"type": "wintrybeasts:jelly",
-			"weight": 1,
+			"weight": 80,
 			"count": {
 				"type": "minecraft:uniform",
-				"min_inclusive": 1,
-				"max_inclusive": 3
+				"min_inclusive": 2,
+				"max_inclusive": 6
 			}
 		}
 	]
