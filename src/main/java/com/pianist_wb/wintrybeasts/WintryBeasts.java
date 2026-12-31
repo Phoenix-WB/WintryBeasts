@@ -1,8 +1,5 @@
 package com.pianist_wb.wintrybeasts;
 
-import org.slf4j.Logger;
-
-import com.mojang.logging.LogUtils;
 import com.pianist_wb.wintrybeasts.registry.BlockRegistry;
 import com.pianist_wb.wintrybeasts.registry.DataComponentRegistry;
 import com.pianist_wb.wintrybeasts.registry.EntityTypeRegistry;
@@ -16,7 +13,6 @@ import net.neoforged.fml.common.Mod;
 @Mod(WintryBeasts.MODID)
 public class WintryBeasts {
     public static final String MODID = "wintrybeasts";
-    public static final Logger LOGGER = LogUtils.getLogger();
 
     public WintryBeasts(IEventBus modEventBus, ModContainer modContainer) {
     	ItemRegistry.ITEMS.register(modEventBus);

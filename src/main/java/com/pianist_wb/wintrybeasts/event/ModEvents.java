@@ -29,8 +29,6 @@ public class ModEvents {
 
 	@SubscribeEvent
 	public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
-		WintryBeasts.LOGGER.info("REGISTERING SPAWNS");
-
 		event.register(EntityTypeRegistry.GIFTER.get(), SpawnPlacementTypes.ON_GROUND,
 				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (entityType, level, spawnReason, pos, random) -> {
 					return Monster.checkMonsterSpawnRules(entityType, level, spawnReason, pos, random)

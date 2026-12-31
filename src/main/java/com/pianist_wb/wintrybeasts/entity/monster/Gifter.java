@@ -62,7 +62,7 @@ public class Gifter extends Monster implements GeoEntity, RangedAttackMob {
 
 		arcingFirework.setOwner(this);
 		arcingFirework.shootFromRotation(this, -arcingFirework.getLaunchAngle(), this.getYHeadRot(), 0, launchVelocity,
-				35.0F);
+				25.0F);
 		arcingFirework.setYRot(this.getYHeadRot());
 	}
 
